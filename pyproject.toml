@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hr-mail-triage-agent"
+version = "0.1.0"
+description = "Triage Italian HR and payroll emails into structured tickets, offline with rules or with an optional LLM."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Thomas" }]
+keywords = ["hr", "payroll", "email", "triage", "llm", "ai-agents", "automation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Environment :: Console",
+]
+dependencies = []
+
+[project.scripts]
+hr-triage = "hr_mail_triage.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hr_mail_triage"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts/triage_system.md" = "hr_mail_triage/prompts/triage_system.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "prompts", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
